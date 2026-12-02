@@ -1,5 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+  <style>
+  .language-switch {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 9999;
+    background: #20c5b5;
+    color: #071827;
+    border: 0;
+    border-radius: 20px;
+    padding: 9px 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
 <head>
   <meta name="google-site-verification" content="Bjh8iI723hWTpekffeoT_TQdCBb8MoY0xbF96kY7du8" />
   <meta charset="UTF-8">
@@ -358,5 +373,49 @@
   </div>
   <p style="font-size:13px;color:#b9d4dc;">Scan this QR code to open my profile</p>
 </section>
+  <button class="language-switch" onclick="toggleLanguage()" id="languageBtn">বাংলা</button>
+
+<script>
+let currentLanguage = "en";
+
+function toggleLanguage() {
+  const elements = document.querySelectorAll("h1, h2, h3, p, a, button, label, li");
+  currentLanguage = currentLanguage === "en" ? "bn" : "en";
+
+  elements.forEach(el => {
+    if (el.id === "languageBtn") return;
+
+    if (!el.dataset.originalText) {
+      el.dataset.originalText = el.innerHTML;
+    }
+
+    if (currentLanguage === "bn") {
+      const translations = {
+        "Home": "হোম",
+        "About": "আমার সম্পর্কে",
+        "Career Objective": "ক্যারিয়ার লক্ষ্য",
+        "Professional Experience": "কর্ম অভিজ্ঞতা",
+        "Education": "শিক্ষাগত যোগ্যতা",
+        "Skills": "দক্ষতা",
+        "Personal Biodata": "ব্যক্তিগত তথ্য",
+        "Present Address": "বর্তমান ঠিকানা",
+        "Permanent Address": "স্থায়ী ঠিকানা",
+        "Social Media": "সামাজিক যোগাযোগ",
+        "Follow me on social media": "আমার সামাজিক যোগাযোগ মাধ্যম",
+        "My Website QR Code": "আমার ওয়েবসাইট QR কোড",
+        "Scan to visit my official website": "আমার ওয়েবসাইট দেখতে স্ক্যান করুন"
+      };
+
+      const original = el.textContent.trim();
+      if (translations[original]) el.textContent = translations[original];
+    } else {
+      el.innerHTML = el.dataset.originalText;
+    }
+  });
+
+  document.getElementById("languageBtn").textContent =
+    currentLanguage === "en" ? "বাংলা" : "English";
+}
+</script>
 </body>
 </html>
