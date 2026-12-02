@@ -1,20 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-  <style>
-  .language-switch {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    z-index: 9999;
-    background: #20c5b5;
-    color: #071827;
-    border: 0;
-    border-radius: 20px;
-    padding: 9px 16px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-</style>
 <head>
   <meta name="google-site-verification" content="Bjh8iI723hWTpekffeoT_TQdCBb8MoY0xbF96kY7du8" />
   <meta charset="UTF-8">
@@ -32,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -175,6 +161,28 @@
       a{text-decoration:none}
       @page{size:A4;margin:14mm}
     }
+
+    /* ===== Language switch (EN / বাংলা) ===== */
+    .lang-switch{display:inline-flex;flex:0 0 auto;border:1px solid var(--line);border-radius:99px;padding:3px;background:rgba(255,255,255,.04)}
+    .lang-switch button{border:0;background:transparent;color:var(--muted);font:700 12px "DM Sans","Noto Sans Bengali",Arial,sans-serif;padding:6px 13px;border-radius:99px;cursor:pointer;transition:.2s}
+    .lang-switch button:hover{color:var(--teal)}
+    .lang-switch button.active{background:linear-gradient(135deg,var(--teal),#64e1ca);color:#05212b}
+    .lang-switch button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+    html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] .brand,html[lang="bn"] .btn,html[lang="bn"] .photo-tag strong,html[lang="bn"] .signature strong{font-family:"Noto Sans Bengali","DM Sans",Arial,sans-serif}
+    html[lang="bn"] body{line-height:1.85}
+    html[lang="bn"] h1{letter-spacing:0;line-height:1.3;font-size:clamp(34px,5.2vw,62px)}
+    html[lang="bn"] .section-title{letter-spacing:0}
+    html[lang="bn"] .eyebrow,html[lang="bn"] .kicker,html[lang="bn"] .label,html[lang="bn"] .fact small,html[lang="bn"] .edu-level,html[lang="bn"] .brand{letter-spacing:0;text-transform:none}
+    @media(max-width:900px){
+      .topbar-inner{gap:12px}
+      .menu-toggle{display:block;order:3}
+      .lang-switch{order:2;margin-left:auto}
+      .nav{display:none;position:absolute;top:100%;left:0;right:0;padding:15px 22px 20px;background:#071b2b;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:14px}
+      .nav.open{display:flex}
+      .nav a{font-size:13px}
+    }
+    @media(max-width:430px){html[lang="bn"] h1{font-size:36px}.lang-switch button{padding:6px 10px}.brand span:last-child{font-size:11px}}
+    @media print{.lang-switch{display:none!important}}
   </style>
 </head>
 <body>
@@ -185,6 +193,10 @@
       <div class="nav" id="siteNav">
         <a href="#about">About</a><a href="#objective">Objective</a><a href="#experience">Experience</a>
         <a href="#education">Education</a><a href="#skills">Skills</a><a href="#biodata">Biodata</a><a href="#cv">CV</a>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active" aria-pressed="true">English</button>
+        <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
       </div>
     </div>
   </nav>
@@ -340,7 +352,7 @@
     toggle.addEventListener("click", () => {
       const opened = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(opened));
-      toggle.setAttribute("aria-label", opened ? "Close navigation" : "Open navigation");
+      toggle.setAttribute("aria-label", (window.siteLabel || function(k){return k;})(opened ? "Close navigation" : "Open navigation"));
       toggle.textContent = opened ? "×" : "☰";
     });
     nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
@@ -373,49 +385,88 @@
   </div>
   <p style="font-size:13px;color:#b9d4dc;">Scan this QR code to open my profile</p>
 </section>
-  <button class="language-switch" onclick="toggleLanguage()" id="languageBtn">বাংলা</button>
 
 <script>
-let currentLanguage = "en";
+(function () {
+  var BN = {"OFFICIAL PROFILE": "অফিসিয়াল প্রোফাইল", "About": "পরিচিতি", "Objective": "লক্ষ্য", "Experience": "অভিজ্ঞতা", "Education": "শিক্ষা", "Skills": "দক্ষতা", "Biodata": "বায়োডাটা", "CV": "সিভি", "Official Profile & Curriculum Vitae": "অফিসিয়াল প্রোফাইল ও সিভি", "MD. SALAUDDIN": "মো. সালাউদ্দিন", "HOSSEN.": "হোসেন।", "Branch Operations & Logistics Assistant": "ব্রাঞ্চ অপারেশনস ও লজিস্টিকস অ্যাসিস্ট্যান্ট", "Janani Express Parcel Service · Sylhet Branch · Bangladesh": "জননী এক্সপ্রেস পার্সেল সার্ভিস · সিলেট শাখা · বাংলাদেশ", "Explore My Experience": "আমার অভিজ্ঞতা দেখুন", "Print / Download CV": "সিভি প্রিন্ট / ডাউনলোড", "10+ Years": "১০+ বছর", "Professional Experience": "পেশাগত অভিজ্ঞতা", "01 / About": "০১ / পরিচিতি", "About Me": "আমার সম্পর্কে", "I am MD. Salauddin Hossen, a logistics and branch operations professional at Janani Express Parcel Service, Sylhet Branch. Since 2014, I have gained practical experience in parcel service operations, daily CN entry, parcel tracking, warehouse support, stock management, cash handling, banking activities and branch reporting. I take pride in being responsible, organised and committed to accurate day-to-day operations.": "আমি মো. সালাউদ্দিন হোসেন, জননী এক্সপ্রেস পার্সেল সার্ভিসের সিলেট শাখায় কর্মরত একজন লজিস্টিকস ও ব্রাঞ্চ অপারেশনস পেশাজীবী। ২০১৪ সাল থেকে আমি পার্সেল সার্ভিস পরিচালনা, দৈনিক সিএন এন্ট্রি, পার্সেল ট্র্যাকিং, ওয়্যারহাউস সহায়তা, স্টক ব্যবস্থাপনা, ক্যাশ হ্যান্ডলিং, ব্যাংকিং কার্যক্রম এবং শাখার রিপোর্টিংয়ে বাস্তব অভিজ্ঞতা অর্জন করেছি। দায়িত্বশীল, সুসংগঠিত এবং প্রতিদিনের কাজে নির্ভুলতার প্রতি প্রতিশ্রুতিবদ্ধ হওয়ায় আমি গর্বিত।", "Profession": "পেশা", "Accountant": "হিসাবরক্ষক", "Designation": "পদবি", "Organization": "প্রতিষ্ঠান", "Janani Express Parcel Service": "জননী এক্সপ্রেস পার্সেল সার্ভিস", "Branch": "শাখা", "Sylhet Branch": "সিলেট শাখা", "02 / Career Direction": "০২ / ক্যারিয়ার লক্ষ্য", "Career Objective": "ক্যারিয়ার উদ্দেশ্য", "Dedicated and experienced logistics and branch operations professional with more than 10 years of experience in parcel service, warehouse operations, data entry, stock management, cash handling, and branch reporting. Seeking an opportunity to utilize my logistics and operational skills for organizational growth.": "পার্সেল সার্ভিস, ওয়্যারহাউস অপারেশন, ডাটা এন্ট্রি, স্টক ব্যবস্থাপনা, ক্যাশ হ্যান্ডলিং ও শাখার রিপোর্টিংয়ে ১০ বছরেরও বেশি অভিজ্ঞতাসম্পন্ন একজন নিবেদিতপ্রাণ ও অভিজ্ঞ লজিস্টিকস ও ব্রাঞ্চ অপারেশনস পেশাজীবী। প্রতিষ্ঠানের উন্নতির জন্য আমার লজিস্টিকস ও পরিচালনাগত দক্ষতা কাজে লাগানোর সুযোগ খুঁজছি।", "03 / Work History": "০৩ / কর্মজীবন", "Branch Operations & Logistics Assistant · Sylhet Branch · 2014 – Present": "ব্রাঞ্চ অপারেশনস ও লজিস্টিকস অ্যাসিস্ট্যান্ট · সিলেট শাখা · ২০১৪ – বর্তমান", "Managing daily CN entry and parcel tracking operations.": "দৈনিক সিএন এন্ট্রি ও পার্সেল ট্র্যাকিং কার্যক্রম পরিচালনা।", "Maintaining delivery records and stock management activities.": "ডেলিভারি রেকর্ড ও স্টক ব্যবস্থাপনা কার্যক্রম সংরক্ষণ।", "Handling warehouse support and parcel inventory operations.": "ওয়্যারহাউস সহায়তা ও পার্সেল ইনভেন্টরি কার্যক্রম পরিচালনা।", "Managing daily cash transactions and banking activities.": "দৈনিক নগদ লেনদেন ও ব্যাংকিং কার্যক্রম পরিচালনা।", "Preparing monthly income and expense reports.": "মাসিক আয়-ব্যয়ের রিপোর্ট প্রস্তুত করা।", "Monitoring and maintaining CCTV and computer systems.": "সিসিটিভি ও কম্পিউটার সিস্টেমের পর্যবেক্ষণ ও রক্ষণাবেক্ষণ।", "Supporting branch logistics and operational activities.": "শাখার লজিস্টিকস ও পরিচালনা কার্যক্রমে সহায়তা।", "04 / Academic Background": "০৪ / শিক্ষাগত পটভূমি", "Educational Qualification": "শিক্ষাগত যোগ্যতা", "Higher Secondary Certificate": "উচ্চ মাধ্যমিক সনদ (এইচএসসি)", "Moulana Abdul Hamid Khan Bhasani Degree College": "মওলানা আব্দুল হামিদ খান ভাসানী ডিগ্রি কলেজ", "Group": "বিভাগ", "Business Management (Computer Operation)": "ব্যবসায় ব্যবস্থাপনা (কম্পিউটার অপারেশন)", "Board": "বোর্ড", "Technical": "কারিগরি", "Passing Year": "পাসের বছর", "2018": "২০১৮", "GPA": "জিপিএ", "4.25 / 5.00": "৪.২৫ / ৫.০০", "Secondary School Certificate": "মাধ্যমিক স্কুল সনদ (এসএসসি)", "Bekra Bisheshwar Memorial High School": "বেকরা বিশ্বেশ্বর মেমোরিয়াল উচ্চ বিদ্যালয়", "Business Studies": "ব্যবসায় শিক্ষা", "Dhaka": "ঢাকা", "2012": "২০১২", "4.06 / 5.00": "৪.০৬ / ৫.০০", "05 / Capabilities": "০৫ / সক্ষমতা", "Core Skills": "প্রধান দক্ষতা", "Practical skills developed through daily branch and parcel service operations.": "শাখার দৈনন্দিন কাজ ও পার্সেল সার্ভিস পরিচালনার মাধ্যমে অর্জিত বাস্তব দক্ষতা।", "Warehouse Operations": "ওয়্যারহাউস অপারেশনস", "Logistics Support": "লজিস্টিকস সহায়তা", "Parcel Tracking": "পার্সেল ট্র্যাকিং", "Data Entry": "ডাটা এন্ট্রি", "Stock Management": "স্টক ব্যবস্থাপনা", "Cash Handling": "ক্যাশ হ্যান্ডলিং", "Banking Activities": "ব্যাংকিং কার্যক্রম", "Monthly Reporting": "মাসিক রিপোর্টিং", "Computer Operation": "কম্পিউটার অপারেশন", "CCTV Monitoring": "সিসিটিভি মনিটরিং", "06 / Personal Information": "০৬ / ব্যক্তিগত তথ্য", "Personal Biodata": "ব্যক্তিগত বায়োডাটা", "Father's Name": "পিতার নাম", "Md. Samad Darzi": "মো. সামাদ দর্জি", "Mother's Name": "মাতার নাম", "Jarna Begum": "ঝর্না বেগম", "Nationality": "জাতীয়তা", "Bangladeshi": "বাংলাদেশি", "Marital Status": "বৈবাহিক অবস্থা", "Married": "বিবাহিত", "Blood Group": "রক্তের গ্রুপ", "O Positive (O+)": "ও পজিটিভ (O+)", "Height": "উচ্চতা", "170.2 cm": "১৭০.২ সেমি", "07 / Location": "০৭ / অবস্থান", "Present & Permanent Address": "বর্তমান ও স্থায়ী ঠিকানা", "Only city and district-level locations are shown for privacy. No house or street address is published.": "গোপনীয়তার জন্য শুধু শহর ও জেলা পর্যায়ের অবস্থান দেখানো হয়েছে। কোনো বাড়ি বা রাস্তার ঠিকানা প্রকাশ করা হয়নি।", "Present Address": "বর্তমান ঠিকানা", "Sylhet, Bangladesh": "সিলেট, বাংলাদেশ", "Permanent Address": "স্থায়ী ঠিকানা", "Tangail, Bangladesh": "টাঙ্গাইল, বাংলাদেশ", "08 / Employment Verification": "০৮ / চাকরি যাচাইকরণ", "Experience Letter": "অভিজ্ঞতার সনদপত্র", "This is to certify that Md. Salauddin Hossen has been working at Janani Express Parcel Service, Sylhet Branch since 2014 as a Branch Operations & Logistics Assistant.": "এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, মো. সালাউদ্দিন হোসেন ২০১৪ সাল থেকে জননী এক্সপ্রেস পার্সেল সার্ভিস, সিলেট শাখায় ব্রাঞ্চ অপারেশনস ও লজিস্টিকস অ্যাসিস্ট্যান্ট হিসেবে কর্মরত আছেন।", "His responsibilities include daily CN entry, parcel tracking, stock management, delivery record maintenance, warehouse support, cash handling, banking activities, monthly reporting, and CCTV/computer monitoring.": "তাঁর দায়িত্বের মধ্যে রয়েছে দৈনিক সিএন এন্ট্রি, পার্সেল ট্র্যাকিং, স্টক ব্যবস্থাপনা, ডেলিভারি রেকর্ড সংরক্ষণ, ওয়্যারহাউস সহায়তা, ক্যাশ হ্যান্ডলিং, ব্যাংকিং কার্যক্রম, মাসিক রিপোর্টিং এবং সিসিটিভি/কম্পিউটার পর্যবেক্ষণ।", "He is hardworking, honest, responsible, and experienced in logistics and branch operations.": "তিনি পরিশ্রমী, সৎ, দায়িত্বশীল এবং লজিস্টিকস ও ব্রাঞ্চ অপারেশনসে অভিজ্ঞ।", "We wish him every success in the future.": "আমরা তাঁর ভবিষ্যতের সর্বাঙ্গীণ সফলতা কামনা করি।", "Mijanur Rahman Monir": "মিজানুর রহমান মনির", "Branch Manager": "ব্রাঞ্চ ম্যানেজার", "Janani Express Parcel Service · Sylhet Branch": "জননী এক্সপ্রেস পার্সেল সার্ভিস · সিলেট শাখা", "Would you like a copy of my CV?": "আমার সিভির একটি কপি চান?", "Use the button to print this profile or save it as a PDF from your browser.": "এই প্রোফাইল প্রিন্ট করতে বা ব্রাউজার থেকে পিডিএফ হিসেবে সেভ করতে বাটনটি ব্যবহার করুন।", "MD. SALAUDDIN HOSSEN. All rights reserved.": "মো. সালাউদ্দিন হোসেন। সর্বস্বত্ব সংরক্ষিত।", "Official Profile & CV · Sylhet, Bangladesh": "অফিসিয়াল প্রোফাইল ও সিভি · সিলেট, বাংলাদেশ", "Back to top ↑": "উপরে ফিরে যান ↑", "Connect With Me": "আমার সাথে যুক্ত হন", "Follow me on social media": "সোশ্যাল মিডিয়ায় আমাকে ফলো করুন", "Facebook": "ফেসবুক", "TikTok": "টিকটক", "WhatsApp": "হোয়াটসঅ্যাপ", "Gmail": "জিমেইল", "My Website QR Code": "আমার ওয়েবসাইটের QR কোড", "Scan to visit my official website": "আমার অফিসিয়াল ওয়েবসাইট দেখতে স্ক্যান করুন", "Scan this QR code to open my profile": "আমার প্রোফাইল খুলতে এই QR কোড স্ক্যান করুন", "Salauddin Hossen": "সালাউদ্দিন হোসেন", "Portrait of MD. Salauddin Hossen": "মো. সালাউদ্দিন হোসেনের প্রতিকৃতি", "MD. SALAUDDIN HOSSEN Website QR Code": "মো. সালাউদ্দিন হোসেনের ওয়েবসাইটের QR কোড", "Main navigation": "প্রধান নেভিগেশন", "Open navigation": "নেভিগেশন খুলুন", "Close navigation": "নেভিগেশন বন্ধ করুন", "MD. SALAUDDIN HOSSEN – Official Profile & CV": "মো. সালাউদ্দিন হোসেন – অফিসিয়াল প্রোফাইল ও সিভি", "Official professional profile and CV of MD. SALAUDDIN HOSSEN, a branch operations and logistics professional at Janani Express Parcel Service, Sylhet, Bangladesh.": "মো. সালাউদ্দিন হোসেনের অফিসিয়াল পেশাগত প্রোফাইল ও সিভি। তিনি সিলেটের জননী এক্সপ্রেস পার্সেল সার্ভিসে কর্মরত একজন ব্রাঞ্চ অপারেশনস ও লজিস্টিকস পেশাজীবী।", "MD. SALAUDDIN HOSSEN | Official Profile & CV": "মো. সালাউদ্দিন হোসেন | অফিসিয়াল প্রোফাইল ও সিভি", "Professional profile, experience, education and skills of MD. SALAUDDIN HOSSEN.": "মো. সালাউদ্দিন হোসেনের পেশাগত প্রোফাইল, অভিজ্ঞতা, শিক্ষা ও দক্ষতা।"};
+  var currentLang = "en";
+  var originals = new WeakMap();
+  function norm(s) { return s.replace(/\s+/g, " ").trim(); }
 
-function toggleLanguage() {
-  const elements = document.querySelectorAll("h1, h2, h3, p, a, button, label, li");
-  currentLanguage = currentLanguage === "en" ? "bn" : "en";
+  window.siteLabel = function (key) { return currentLang === "bn" && BN[key] ? BN[key] : key; };
 
-  elements.forEach(el => {
-    if (el.id === "languageBtn") return;
-
-    if (!el.dataset.originalText) {
-      el.dataset.originalText = el.innerHTML;
+  function eachTextNode(cb) {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode;
+      if (!p || p.nodeName === "SCRIPT" || p.nodeName === "STYLE" || p.id === "year") continue;
+      cb(n);
     }
+  }
 
-    if (currentLanguage === "bn") {
-      const translations = {
-        "Home": "হোম",
-        "About": "আমার সম্পর্কে",
-        "Career Objective": "ক্যারিয়ার লক্ষ্য",
-        "Professional Experience": "কর্ম অভিজ্ঞতা",
-        "Education": "শিক্ষাগত যোগ্যতা",
-        "Skills": "দক্ষতা",
-        "Personal Biodata": "ব্যক্তিগত তথ্য",
-        "Present Address": "বর্তমান ঠিকানা",
-        "Permanent Address": "স্থায়ী ঠিকানা",
-        "Social Media": "সামাজিক যোগাযোগ",
-        "Follow me on social media": "আমার সামাজিক যোগাযোগ মাধ্যম",
-        "My Website QR Code": "আমার ওয়েবসাইট QR কোড",
-        "Scan to visit my official website": "আমার ওয়েবসাইট দেখতে স্ক্যান করুন"
-      };
+  function setAttrLang(el, attr, lang) {
+    if (!el.hasAttribute(attr)) return;
+    var store = "data-en-" + attr;
+    if (!el.hasAttribute(store)) el.setAttribute(store, el.getAttribute(attr));
+    var en = el.getAttribute(store);
+    el.setAttribute(attr, lang === "bn" && BN[en] ? BN[en] : en);
+  }
 
-      const original = el.textContent.trim();
-      if (translations[original]) el.textContent = translations[original];
-    } else {
-      el.innerHTML = el.dataset.originalText;
-    }
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === "bn" ? "bn" : "en";
+
+    eachTextNode(function (n) {
+      if (!originals.has(n)) originals.set(n, n.nodeValue);
+      var orig = originals.get(n);
+      var key = norm(orig);
+      if (lang === "bn" && key && BN[key]) {
+        var m = orig.match(/^(\s*)[\s\S]*?(\s*)$/);
+        n.nodeValue = m[1] + BN[key] + m[2];
+      } else {
+        n.nodeValue = orig;
+      }
+    });
+
+    document.querySelectorAll("[alt],[aria-label]").forEach(function (el) {
+      setAttrLang(el, "alt", lang);
+      setAttrLang(el, "aria-label", lang);
+    });
+    var toggle = document.getElementById("menuToggle"), nav = document.getElementById("siteNav");
+    if (toggle && nav) toggle.setAttribute("aria-label", window.siteLabel(nav.classList.contains("open") ? "Close navigation" : "Open navigation"));
+
+    var t = document.querySelector("title");
+    if (t) { if (!t.hasAttribute("data-en")) t.setAttribute("data-en", t.textContent); var te = t.getAttribute("data-en"); document.title = lang === "bn" && BN[te] ? BN[te] : te; }
+    ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]'].forEach(function (sel) {
+      var el = document.querySelector(sel); if (el) setAttrLang(el, "content", lang);
+    });
+    var loc = document.querySelector('meta[property="og:locale"]');
+    if (loc) loc.setAttribute("content", lang === "bn" ? "bn_BD" : "en_US");
+
+    var y = document.getElementById("year");
+    if (y) { var yr = new Date().getFullYear(); y.textContent = lang === "bn" ? new Intl.NumberFormat("bn-BD", { useGrouping: false }).format(yr) : String(yr); }
+
+    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+      var on = b.getAttribute("data-lang") === lang;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    try { localStorage.setItem("siteLang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".lang-switch button").forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
   });
 
-  document.getElementById("languageBtn").textContent =
-    currentLanguage === "en" ? "বাংলা" : "English";
-}
+  var start = "en";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var saved = localStorage.getItem("siteLang");
+    start = (q === "bn" || q === "en") ? q : (saved === "bn" ? "bn" : "en");
+  } catch (e) {}
+  if (start === "bn") applyLang("bn");
+})();
 </script>
 </body>
 </html>
